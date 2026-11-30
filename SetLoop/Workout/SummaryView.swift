@@ -107,7 +107,7 @@ struct SummaryView: View {
         guard !isSaved else { return }
         isSaved = true
         historyTip.invalidate(reason: .actionPerformed)
-        if historyFull { removeOldest(savedCount - Limits.maxHistoryRecords + 1) }
+        if historyFull { WorkoutRecord.removeOldest(savedCount - Limits.maxHistoryRecords + 1, in: context) }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         context.insert(WorkoutRecord(
             name: trimmed.isEmpty ? workout.timerName : trimmed,
@@ -118,11 +118,5 @@ struct SummaryView: View {
         ))
         context.saveOrReport()
         workout.close()
-    }
-
-    private func removeOldest(_ count: Int) {
-        var oldest = FetchDescriptor<WorkoutRecord>(sortBy: [SortDescriptor(\.startedAt)])
-        oldest.fetchLimit = count
-        for record in (try? context.fetch(oldest)) ?? [] { context.delete(record) }
     }
 }

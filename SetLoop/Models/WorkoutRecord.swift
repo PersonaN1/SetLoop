@@ -47,3 +47,13 @@ final class WorkoutRecord {
         }
     }
 }
+
+extension WorkoutRecord {
+    /// Removes the `count` oldest records (SPEC D10 limit).
+    @MainActor
+    static func removeOldest(_ count: Int, in context: ModelContext) {
+        var oldest = FetchDescriptor<WorkoutRecord>(sortBy: [SortDescriptor(\.startedAt)])
+        oldest.fetchLimit = count
+        for record in (try? context.fetch(oldest)) ?? [] { context.delete(record) }
+    }
+}

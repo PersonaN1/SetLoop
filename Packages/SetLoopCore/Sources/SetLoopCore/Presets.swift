@@ -3,6 +3,8 @@ import Foundation
 /// Example timers created on first launch (SPEC D9).
 public enum Presets {
     public struct Preset: Sendable {
+        /// Stable across languages and devices; the timer ID comes from it (TECH T13).
+        public var key: String
         public var name: String
         public var definition: TimerDefinition
     }
@@ -28,7 +30,7 @@ public enum Presets {
         let prepare = Step(name: n.prepare, duration: 10, type: .prepare)
         return [
             // 4:10
-            Preset(name: n.tabata, definition: TimerDefinition(
+            Preset(key: "tabata", name: n.tabata, definition: TimerDefinition(
                 prepare: prepare,
                 blocks: [Block(steps: [
                     Step(name: n.work, duration: 20, type: .workA),
@@ -36,14 +38,14 @@ public enum Presets {
                 ], repeats: 8)]
             )),
             // 10:00
-            Preset(name: n.simpleInterval, definition: TimerDefinition(
+            Preset(key: "simpleInterval", name: n.simpleInterval, definition: TimerDefinition(
                 blocks: [Block(steps: [
                     Step(name: n.work, duration: 30, type: .workA),
                     Step(name: n.rest, duration: 30, type: .rest),
                 ], repeats: 10)]
             )),
             // 4:52, 33 steps: 10 s/5 s ×2 + 5 s/3 s ×3, 3 sets
-            Preset(name: n.twoBlocks, definition: TimerDefinition(
+            Preset(key: "twoBlocks", name: n.twoBlocks, definition: TimerDefinition(
                 prepare: prepare,
                 blocks: [
                     Block(steps: [

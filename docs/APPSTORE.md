@@ -53,8 +53,13 @@ SetLoop — интервальный таймер для тренировки л
 • Сигналы в беззвучном режиме.
 • Пауза при звонке, экран не гаснет.
 • Цвета шагов, светлая и тёмная тема.
+• Синхронизация через iCloud: таймеры, история и настройки на всех ваших iPhone.
 
-Бесплатно, без рекламы и регистрации. Данные хранятся только на вашем iPhone.
+Бесплатно, без рекламы и регистрации. Данные хранятся на вашем iPhone и в вашем iCloud.
+
+**Что нового в 1.2** (поле «Что нового»):
+
+• Синхронизация iCloud. Таймеры, история тренировок и настройки теперь одинаковые на всех ваших устройствах с одной учётной записью iCloud. Ничего включать не нужно.
 
 Вопросы и идеи: t.me/setnewloop
 
@@ -94,8 +99,13 @@ SETTINGS
 • Signals in Silent mode.
 • Pause on calls, keep the screen on.
 • Step colors, light and dark theme.
+• iCloud sync: timers, history and settings on all your iPhones.
 
-Free, no ads, no sign-up. Your data stays on your iPhone.
+Free, no ads, no sign-up. Your data stays on your iPhone and in your iCloud.
+
+**What's New in 1.2:**
+
+• iCloud sync. Timers, workout history and settings are now the same on all your devices signed in to one iCloud account. Nothing to turn on.
 
 Questions and ideas: t.me/setnewloop
 
@@ -103,7 +113,7 @@ Questions and ideas: t.me/setnewloop
 
 English, в поле App Review Information → Notes:
 
-> SetLoop needs no account, sign-in or network access. All data stays on the device.
+> SetLoop needs no account or sign-in. Data stays on the device and, if the user is signed in to iCloud, syncs through the user's private CloudKit database (timers, history, settings). Nothing is sent to the developer.
 >
 > How to test:
 > 1. Tap the play button next to "Tabata 20/10" (an example timer). The workout screen opens and the step sounds start.
