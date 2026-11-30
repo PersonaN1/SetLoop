@@ -823,6 +823,36 @@
         }
       }
     },
+    "iCloud": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        }
+      }
+    },
+    "iCloud is unavailable right now. Everything is kept on this iPhone and syncs later.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud сейчас недоступен. Всё хранится на этом iPhone и синхронизируется позже."
+          }
+        }
+      }
+    },
+    "iCloud Sync": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация iCloud"
+          }
+        }
+      }
+    },
     "Ignore Silent Mode": {
       "localizations": {
         "ru": {
@@ -1085,6 +1115,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Оливковый"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вкл"
           }
         }
       }
@@ -1431,6 +1471,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показывать на экране блокировки"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud to sync timers, history and settings across your devices.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войдите в iCloud, чтобы синхронизировать таймеры, историю и настройки между устройствами."
           }
         }
       }
@@ -1791,6 +1841,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Таймеры"
+          }
+        }
+      }
+    },
+    "Timers, history and settings sync across your devices signed in to this iCloud account.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таймеры, история и настройки синхронизируются между устройствами с этой учётной записью iCloud."
           }
         }
       }

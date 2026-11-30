@@ -46,7 +46,7 @@
 - `TimerDefinition` (Codable, value type): `version`, подготовка, сеты, отдых между сетами, блоки → шаги, заминка, «Пропускать последний отдых». Порядок — порядок массивов.
 - Редактор работает с копией `TimerDefinition`; запись в базу только по «Готово», «Отмена» ничего не трогает.
 - `WorkoutRecord` (SwiftData): `id`, `startedAt`, `name`, `note`, `duration`, `status` (полностью/частично), `workTime`, `restTime`, `otherTime`, `completedSteps`, `totalSteps` + `stepsData: Data` — снимок пройденных шагов с отметками выполнено/пропущено. Плюс `definitionData: Data` — снимок `TimerDefinition` для «Повторить». Независим от таймера: правка или удаление таймера историю не меняют.
-- CloudKit (v1.1): таймер синхронизируется целиком, конфликт — побеждает последняя правка; запись не «рвётся».
+- CloudKit (1.2, T13): таймер синхронизируется целиком, конфликт — побеждает последняя правка; запись не «рвётся».
 - Миграции формата — по полю `version` при декодировании.
 
 ### T6. Звуки — свои синтезированные, голос — системный TTS
@@ -108,6 +108,17 @@
 - CI: GitHub Actions на macOS-раннере (бесплатно для публичного репозитория) — `swift test` пакета и сборка приложения на каждый push/PR в `main`.
 - Без аналитики и SDK отчётов о сбоях (Data Not Collected); логи — `os.Logger`; сбои — через Xcode Organizer от пользователей, согласившихся делиться данными.
 - Сборка для App Store — архив из Xcode и загрузка в App Store Connect вручную; автоматизацию (fastlane/Xcode Cloud) — по необходимости позже.
+
+### T13. Синхронизация iCloud (1.2)
+
+- SwiftData `ModelConfiguration(cloudKitDatabase: .private("iCloud.io.github.personan1.setloop"))`. Если хранилище с CloudKit не открылось (неподписанная сборка), открывается локальное. Без входа в iCloud всё работает локально и выгружается позже; данные 1.0–1.1 выгружаются при первом запуске сами.
+- Entitlements генерирует XcodeGen (`project.yml` → `SetLoop/SetLoop.entitlements`): CloudKit-контейнер, key-value store, `aps-environment`; `UIBackgroundModes` += `remote-notification`.
+- **Дубли.** У CloudKit нет уникальных ключей и сигнала «импорт закончен», поэтому каждое устройство засевает свои примеры. У примеров стабильный ID (UUID v5 от ключа `Presets.Preset.key`) и `updatedAt = Sync.seededDate` (2026-01-01), чтобы любая настоящая правка побеждала нетронутую копию. Нетронутые примеры из 1.0–1.1 (те же имя и шаги в любом языке, `Presets.untouchedKey`) получают стабильный ID при запуске.
+- `SyncMaintenance` (при запуске, при возврате в приложение и через 2 с после `NSPersistentStoreRemoteChange` / `NSPersistentCloudKitContainer.eventChangedNotification`): копии с одинаковым `id` сливаются в одну — `Sync.keeper` выбирает по синхронизируемым полям (последняя правка, затем самая старая копия, затем фиксированные признаки), чтобы все устройства оставили одну и ту же запись; история обрезается до 3000 самых новых. Лимит 100 таймеров при слиянии не применяется — только запрещает добавлять.
+- Порядок: `sortIndex`, при равенстве `createdAt`.
+- `DefaultNames.relocalize` — только при смене языка на этом устройстве (`defaultNamesLanguage`), иначе устройства с разными языками переименовывали бы общие примеры друг у друга.
+- Настройки (`AppSettings`) зеркалятся в `NSUbiquitousKeyValueStore`; при запуске значения из iCloud побеждают, если они там есть, иначе туда выгружаются локальные. Флаги подсказок и `didSeedPresets` — только в UserDefaults.
+- Перед релизом: CloudKit Console → контейнер → Deploy Schema Changes в Production. Отладочные сборки пишут в Development.
 
 ## Структура репозитория
 

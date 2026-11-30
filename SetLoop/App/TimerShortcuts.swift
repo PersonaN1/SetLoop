@@ -77,7 +77,7 @@ struct TimerQuery: EntityStringQuery {
     /// In list order.
     @MainActor
     static func timers() -> [SavedTimer] {
-        let descriptor = FetchDescriptor<SavedTimer>(sortBy: [SortDescriptor(\.sortIndex)])
+        let descriptor = FetchDescriptor<SavedTimer>(sortBy: [SortDescriptor(\.sortIndex), SortDescriptor(\.createdAt)])
         return (try? AppModel.container.mainContext.fetch(descriptor)) ?? []
     }
 }

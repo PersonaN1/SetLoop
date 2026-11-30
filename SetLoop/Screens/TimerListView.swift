@@ -7,7 +7,9 @@ import TipKit
 struct TimerListView: View {
     @Environment(WorkoutController.self) private var workout
     @Environment(\.modelContext) private var context
-    @Query(sort: \SavedTimer.sortIndex) private var timers: [SavedTimer]
+    /// Two devices can give timers the same index; the older one goes first (TECH T13).
+    @Query(sort: [SortDescriptor(\SavedTimer.sortIndex), SortDescriptor(\SavedTimer.createdAt)])
+    private var timers: [SavedTimer]
 
     @State private var editMode = EditMode.inactive
     @State private var selection = Set<PersistentIdentifier>()
