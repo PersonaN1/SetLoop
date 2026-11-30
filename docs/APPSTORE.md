@@ -59,7 +59,7 @@ SetLoop — интервальный таймер для тренировки л
 
 **Что нового в 1.2** (поле «Что нового»):
 
-• Синхронизация iCloud. Таймеры, история тренировок и настройки теперь одинаковые на всех ваших устройствах с одной учётной записью iCloud. Ничего включать не нужно; статус — в Настройках → iCloud.
+• Синхронизация iCloud. Таймеры, история тренировок и настройки теперь одинаковые на всех ваших устройствах с одной учётной записью iCloud. Ничего включать не нужно.
 
 Вопросы и идеи: t.me/setnewloop
 
@@ -105,7 +105,7 @@ Free, no ads, no sign-up. Your data stays on your iPhone and in your iCloud.
 
 **What's New in 1.2:**
 
-• iCloud sync. Timers, workout history and settings are now the same on all your devices signed in to one iCloud account. Nothing to turn on; see the status in Settings → iCloud.
+• iCloud sync. Timers, workout history and settings are now the same on all your devices signed in to one iCloud account. Nothing to turn on.
 
 Questions and ideas: t.me/setnewloop
 

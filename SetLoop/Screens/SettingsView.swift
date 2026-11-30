@@ -1,8 +1,7 @@
-import CloudKit
 import SetLoopCore
 import SwiftUI
 
-/// Groups: Workout / Sound and haptics / Appearance / iCloud / About (SPEC D22, DESIGN V8).
+/// Groups: Workout / Sound and haptics / Appearance / About (SPEC D22, DESIGN V8).
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(WorkoutController.self) private var workout
@@ -57,8 +56,6 @@ struct SettingsView: View {
                     NavigationLink("Step Colors") { StepColorsView() }
                 }
 
-                ICloudSection()
-
                 Section("About") {
                     Link("Privacy Policy", destination: SupportLinks.privacy)
                     Link("Support", destination: SupportLinks.support)
@@ -68,43 +65,6 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
-        }
-    }
-}
-
-/// Whether timers, history and settings sync (SPEC D13, TECH T13). There is no switch: sync follows
-/// the iCloud account and iCloud Settings → Apps Using iCloud.
-private struct ICloudSection: View {
-    @State private var status: CKAccountStatus?
-
-    var body: some View {
-        Section {
-            LabeledContent("iCloud Sync") {
-                switch status {
-                case nil: ProgressView()
-                case .available: Text("On")
-                default: Text("Off")
-                }
-            }
-        } header: {
-            Text("iCloud")
-        } footer: {
-            switch status {
-            case .available?:
-                Text("Timers, history and settings sync across your devices signed in to this iCloud account.")
-            case .noAccount?:
-                Text("Sign in to iCloud to sync timers, history and settings across your devices.")
-            case .restricted?, .temporarilyUnavailable?:
-                Text("iCloud is unavailable right now. Everything is kept on this iPhone and syncs later.")
-            case nil, .couldNotDetermine?:
-                EmptyView()
-            @unknown default:
-                EmptyView()
-            }
-        }
-        .task {
-            status = (try? await CKContainer(identifier: AppModel.cloudContainerID).accountStatus())
-                ?? .couldNotDetermine
         }
     }
 }
