@@ -48,6 +48,14 @@ import Testing
         #expect(Array(text)[14] == "5") // version 5
     }
 
+    @Test func keysMatchPresetsAndIDs() {
+        let names = Presets.Names(prepare: "P", work: "W", rest: "R", restBetweenSets: "RB",
+                                  tabata: "T", simpleInterval: "S", twoBlocks: "Y")
+        #expect(Presets.all(names).map(\.key) == Presets.keys)
+        for key in Presets.keys { #expect(Presets.key(forID: Presets.stableID(key: key)) == key) }
+        #expect(Presets.key(forID: UUID()) == nil)
+    }
+
     private static let russian: [String: String] = [
         "Подготовка": "Prepare", "Работа": "Work", "Отдых": "Rest",
         "Отдых между сетами": "Rest between sets", "Табата 20/10": "Tabata 20/10",

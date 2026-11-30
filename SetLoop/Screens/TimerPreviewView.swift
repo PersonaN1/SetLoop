@@ -79,6 +79,7 @@ struct TimerPreviewView: View {
                 // On the menu button: the menu itself is gone by the time the dialog shows.
                 .confirmationDialog("Delete this timer?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                     Button("Delete", role: .destructive) {
+                        ExampleDeletions.noteDeleted(timer)
                         context.delete(timer)
                         context.saveOrReport()
                         dismiss()

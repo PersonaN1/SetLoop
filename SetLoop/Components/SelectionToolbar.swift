@@ -84,8 +84,13 @@ extension View {
 }
 
 extension ModelContext {
+    @MainActor
     func delete(ids: Set<PersistentIdentifier>) {
-        for id in ids { delete(model(for: id)) }
+        for id in ids {
+            let model = model(for: id)
+            if let timer = model as? SavedTimer { ExampleDeletions.noteDeleted(timer) }
+            delete(model)
+        }
         try? save()
     }
 }

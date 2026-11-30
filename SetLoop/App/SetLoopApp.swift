@@ -39,6 +39,7 @@ enum AppModel {
     static let container: ModelContainer = {
         let container = openStore()
         TipsSetup.classifyInstall()
+        ExampleDeletions.hadExamplesBefore = UserDefaults.standard.bool(forKey: PresetSeeder.key)
         PresetSeeder.seedIfNeeded(container.mainContext)
         DefaultNames.relocalizeIfLanguageChanged(container.mainContext)
         SyncMaintenance.run(container.mainContext)

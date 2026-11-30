@@ -63,9 +63,17 @@ public enum Sync {
 }
 
 extension Presets {
+    /// Keys of every example, in seeding order.
+    public static let keys = ["tabata", "simpleInterval", "twoBlocks"]
+
     /// Stable timer ID of an example, shared by every device.
     public static func stableID(key: String) -> UUID {
         Sync.stableID("preset." + key)
+    }
+
+    /// Key of the example with this stable ID; `nil` for any other timer.
+    public static func key(forID id: UUID) -> String? {
+        keys.first { stableID(key: $0) == id }
     }
 
     /// Key of the example this timer still is, untouched: same name and same steps as the example,
