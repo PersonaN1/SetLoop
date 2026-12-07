@@ -3,6 +3,12 @@
   "strings": {
     "Open SetLoop to continue": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open SetLoop to continue"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -13,6 +19,12 @@
     },
     "Pause": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -23,6 +35,12 @@
     },
     "Pause or Resume": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause or Resume"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -33,6 +51,12 @@
     },
     "Resume": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -43,6 +67,12 @@
     },
     "Skip": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -53,6 +83,12 @@
     },
     "Skip Step": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip Step"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",

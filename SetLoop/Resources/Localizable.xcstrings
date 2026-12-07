@@ -403,6 +403,16 @@
         }
       }
     },
+    "Close the app in the App Switcher and open it again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закройте приложение в переключателе приложений и откройте снова."
+          }
+        }
+      }
+    },
     "Completed": {
       "localizations": {
         "ru": {
@@ -869,6 +879,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сохраните в историю"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Язык"
           }
         }
       }
@@ -1705,6 +1725,16 @@
         }
       }
     },
+    "The language changes after a restart": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Язык сменится после перезапуска"
+          }
+        }
+      }
+    },
     "The rest color can't be used for work, and work colors can't be used for rest.": {
       "localizations": {
         "ru": {
@@ -1981,6 +2011,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ваш пример"
+          }
+        }
+      }
+    },
+    "language.system": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системный"
           }
         }
       }

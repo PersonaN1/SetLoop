@@ -20,7 +20,7 @@ final class LiveActivityManager {
         Self.endExisting()
         guard let state, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         activityID = try? Activity.request(
-            attributes: WorkoutActivityAttributes(timerName: timerName.cappedName),
+            attributes: WorkoutActivityAttributes(timerName: timerName.cappedName, language: AppLanguage.running),
             content: Self.content(state)
         ).id
     }
