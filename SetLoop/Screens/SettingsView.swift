@@ -54,6 +54,7 @@ struct SettingsView: View {
                         }
                     }
                     NavigationLink("Step Colors") { StepColorsView() }
+                    LanguageRow()
                 }
 
                 Section("About") {

@@ -34,9 +34,13 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
     }
 
     public var timerName: String
+    /// The app's interface language ("en", "ru"): the widget extension only knows the system one (SPEC D12).
+    /// Optional, so an activity started by an older build still decodes.
+    public var language: String?
 
-    public init(timerName: String) {
+    public init(timerName: String, language: String? = nil) {
         self.timerName = timerName
+        self.language = language
     }
 }
 #endif

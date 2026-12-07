@@ -8,11 +8,13 @@ struct WorkoutLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: WorkoutActivityAttributes.self) { context in
             LockScreenView(state: context.state, timerName: context.attributes.timerName, isStale: context.isStale)
+                .environment(\.locale, .activity(context.attributes.language))
                 .activityBackgroundTint(context.state.color.color)
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             let state = context.state
             let accent = state.color.lightened.color
+            let locale = Locale.activity(context.attributes.language)
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     Text(state.stepName).font(.headline).foregroundStyle(accent)
@@ -31,6 +33,7 @@ struct WorkoutLiveActivity: Widget {
                         Spacer(minLength: 8)
                         ActivityButtons(state: state, tint: accent)
                     }
+                    .environment(\.locale, locale)
                 }
             } compactLeading: {
                 ProgressRing(state: state).frame(width: 18, height: 18)
